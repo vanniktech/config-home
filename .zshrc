@@ -498,27 +498,28 @@ alias ai="ack --ios"
 # T my favorite.
 alias et="chmod +x t && ./t"
 
-alias yt="yt-dlp -S \"res:1080,fps\""
+alias yt="yt-dlp --remote-components ejs:github --cookies-from-browser 'chrome' -S \"res:1080,fps\""
 
 function ytv {
   yt-dlp \
-    --sub-langs "zh-CN,zh-Hans,zh,es,en" \
+    --sub-langs "zh,zh-CN,zh-Hans,es,en" \
     --write-subs \
     --no-embed-subs \
     --sub-format "best" \
     --no-write-auto-subs \
     --skip-download \
+    --remote-components ejs:github \
     --cookies-from-browser "chrome" \
     "$@" | grep "\[download\]" | grep vtt | tail -n +2 | awk '{$1=""; $2=""; sub(/^ +/, ""); print}' | xargs -I {} rm {};
 }
 
 function yts {
   ytv "$1"
-  yt-dlp --cookies-from-browser "chrome" -S "res:1080,fps" "$1"
+  yt-dlp --remote-components ejs:github --cookies-from-browser "chrome" -S "res:1080,fps" "$1"
 }
 
 function yt-mp3 {
-  yt-dlp --cookies-from-browser "chrome" -x --audio-format mp3 --audio-quality 0 --embed-thumbnail "$1"
+  yt-dlp --remote-components ejs:github --cookies-from-browser "chrome" -x --audio-format mp3 --audio-quality 0 --embed-thumbnail "$1"
 }
 
 # Print Version.
