@@ -279,6 +279,10 @@ brew install awscli
 brew install docker-credential-helper-ecr
 brew install --cask session-manager-plugin
 
+# Tailwindcss.
+curl -sL -o "$HOME/bash/tailwindcss" https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss-macos-arm64
+chmod +x "$HOME/bash/tailwindcss"
+
 # Duti.
 # duti -x sh
 # To get the application id use: `osascript -e 'id of app "VLC"'`
