@@ -702,5 +702,25 @@ function killgoogledrive() {
   ps aux | ack "Google Drive" | awk '{print $2}' | xargs kill
 }
 
+function ffmpegimageget {
+  ffmpeg -y -ss "$2" -i "$1" -frames:v 1 -q:v 2 thumbnail.jpg && open thumbnail.jpg
+}
+
+function ffmpegimageadd {
+  ffmpeg -y -i "$1" -i thumbnail.jpg \
+    -map 0 -map 1 \
+    -c copy \
+    -c:v:1 mjpeg \
+    -disposition:v:1 attached_pic \
+    "$1.mp4"
+}
+
+function ffmpegcut() {
+  ffmpeg -y -i "$1" -ss "$2" -to "$3" -c copy "$1.mp4" && \
+  ffmpegimageadd "$1.mp4" && \
+  rm "$1.mp4" && \
+  mv "$1.mp4.mp4" "$1.mp4"
+}
+
 # We always want to start at the home directory.
 cd || exit
