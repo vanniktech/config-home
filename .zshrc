@@ -133,6 +133,7 @@ alias c=clear
 alias cl="wc -l"
 alias cat=bat
 alias ll="ls -lH"
+alias fast="bundle exec fastlane"
 
 # German directory - https://stackoverflow.com/questions/1949976/where-to-find-dictionaries-for-other-languages-for-intellij/16278834#16278834
 # Download from https://ftp.gnu.org/gnu/aspell/dict/0index.html
