@@ -16,3 +16,4 @@ nul
 *.developerprofile
 gradle-daemon-jvm.properties
 hs_err_*.log
+*.xcresult
